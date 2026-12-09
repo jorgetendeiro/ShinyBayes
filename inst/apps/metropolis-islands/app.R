@@ -47,7 +47,7 @@ data_table <- function(data, footer = NULL, highlight = 0) {
 
 # Define UI
 ui <- fluidPage(
-  title = "Metropolis algorithm",
+  title = "Metropolis: island hopping",
   app_head(),
   tags$head(
     # Load MathJax version 3

@@ -52,7 +52,7 @@ contour_plot <- function(x, y, z) {
 
 ui <- withMathJax(
   fluidPage(
-    title = "Bivariate distribution",
+    title = "Two coins: Metropolis and Gibbs",
     app_head(),
     app_header("Two independent coins",
                "Compare Metropolis and Gibbs sampling on a posterior with two parameters."),

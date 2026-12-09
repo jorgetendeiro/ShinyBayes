@@ -9,7 +9,7 @@ col_samples   <- "#e07b12"
 
 ui <- withMathJax(
   fluidPage(
-    title = "Metropolis algorithm II",
+    title = "Metropolis: sampling a posterior",
     app_head(),
     app_header(HTML("Metropolis algorithm &mdash; General"),
                "Explore how the proposal SD and chain length affect the samples."),
