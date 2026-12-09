@@ -1,0 +1,198 @@
+/* Look of the apps. Colours come from theme.css. */
+
+/* The page colours and soft spots are one background that scrolls with the page.
+   Holding it still (position or attachment "fixed") made scrolling slow. */
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle 560px at 0 0, color-mix(in srgb, var(--blob-1) 30%, transparent), transparent),
+    radial-gradient(circle 560px at 100% 35%, color-mix(in srgb, var(--blob-2) 30%, transparent), transparent),
+    radial-gradient(circle 520px at 35% 100%, color-mix(in srgb, var(--blob-3) 30%, transparent), transparent),
+    var(--page);
+}
+
+body {
+  color: var(--text);
+  background: transparent;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.container-fluid { max-width: 1400px; padding: 0 24px 24px; }
+
+.app-header { position: relative; padding: 20px 70px 18px 4px; }
+.app-header h1 { margin: 2px 0 4px; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+.app-header p { margin: 0; font-size: 15px; opacity: .7; }
+.brand { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+a.brand, a.brand:hover, a.brand:focus { color: inherit; text-decoration: none; }
+a.brand:hover, a.brand:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.brand span { color: var(--accent); }
+.app-header .theme-toggle { right: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Sidebar and cards */
+.well, .panel {
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.well { padding: 6px 22px; }
+.panel { margin-bottom: 18px; padding: 16px 18px 10px; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 28px; }
+.panel-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.panel-head .shiny-html-output { margin-left: auto; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.badge-hdi {
+  display: inline-block;
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+}
+
+.control-group { padding: 16px 0 6px; }
+.control-group + .control-group, .control-group ~ .control-group { border-top: 1px solid var(--line-soft); }
+.control-group h4 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.control-label, .checkbox label, .radio label { font-weight: 500; }
+
+/* Sliders */
+.irs--shiny .irs-line { height: 6px; border: none; background: var(--track); }
+.irs--shiny .irs-bar { height: 6px; border: none; background: var(--line-1); }
+.irs--shiny .irs-handle {
+  top: 19px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--line-1);
+  background: var(--solid);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.irs--shiny .irs-handle:hover, .irs--shiny .irs-handle.state_hover { background: var(--solid); }
+.irs--shiny .irs-single { background: var(--accent); color: var(--solid); border-radius: 6px; }
+.irs--shiny .irs-single:before { border-top-color: var(--accent); }
+.irs--shiny .irs-min, .irs--shiny .irs-max { color: inherit; background: transparent; opacity: .55; }
+
+/* Drop-down menu */
+.selectize-input, .selectize-input.full, .selectize-input.focus,
+.selectize-control.single .selectize-input.input-active,
+.selectize-dropdown {
+  color: var(--text);
+  background: var(--solid);
+  border-color: var(--line-soft);
+}
+.selectize-input, .selectize-input.focus { border-radius: 10px; box-shadow: none; }
+.selectize-input input { color: var(--text); }
+.selectize-dropdown { border-radius: 10px; overflow: hidden; }
+.selectize-dropdown .active { color: var(--text); background: var(--area); }
+.selectize-control.single .selectize-input:after { border-color: var(--text) transparent transparent !important; opacity: .7; }
+.selectize-control.single .selectize-input.dropdown-active:after { border-color: transparent transparent var(--text) !important; }
+
+input[type="checkbox"], input[type="radio"] { accent-color: var(--line-1); }
+
+/* A row of radio buttons shown as a segmented switch */
+.segmented .shiny-options-group {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--track);
+}
+.segmented .radio-inline { flex: 1; margin: 0; padding: 0; }
+.segmented input { position: absolute; opacity: 0; }
+.segmented span { display: block; padding: 6px 10px; text-align: center; border-radius: 9px; cursor: pointer; }
+.segmented input:checked + span { background: var(--solid); box-shadow: 0 2px 8px rgba(0, 0, 0, .18); font-weight: 600; }
+.segmented input:focus-visible + span { outline: 2px solid var(--accent); }
+.segmented .shiny-input-container { width: 100%; }
+
+/* Summary numbers */
+.stats { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 0 8px; }
+.stat { flex: 1 1 150px; padding: 12px 16px; border-radius: 14px; background: var(--track); }
+.stat-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.stat-value { margin-top: 4px; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Plots follow the theme */
+.js-plotly-plot .main-svg { background: transparent !important; }
+.js-plotly-plot .main-svg .bg { fill: transparent !important; }
+.js-plotly-plot .main-svg text { fill: var(--text) !important; }
+.js-plotly-plot .hoverlayer .bg, .js-plotly-plot .hoverlayer .legend .bg { fill: var(--solid) !important; }
+.js-plotly-plot .gridlayer path { stroke: var(--line-soft) !important; }
+.js-plotly-plot .modebar-group { background: transparent !important; }
+.js-plotly-plot .modebar { opacity: 0; transition: opacity .2s; }
+.js-plotly-plot:hover .modebar { opacity: 1; }
+.js-plotly-plot .modebar-btn path { fill: var(--text) !important; }
+
+/* Number fields */
+.form-control {
+  color: var(--text);
+  background: var(--solid);
+  border-color: var(--line-soft);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.form-control:focus { border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--area); }
+
+.badge-hdi + .badge-hdi { margin-left: 8px; }
+
+/* Labels with formulas must keep their upper and lower case */
+.stat-formula { font-size: 14px; opacity: .75; }
+
+.panel p, .panel li { font-size: 15px; line-height: 1.7; }
+.panel p { margin-top: 12px; }
+
+.credits { padding: 10px 0 0; text-align: center; font-size: 14px; opacity: .65; }
+
+/* Same divider for groups that are shown conditionally */
+.well [data-display-if] > .control-group { border-top: 1px solid var(--line-soft); }
+
+/* Messages about invalid input */
+.shiny-output-error-validation { color: var(--accent); font-size: 15px; }
+
+/* Buttons */
+.btn {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--solid);
+  border-color: var(--line-soft);
+  border-radius: 10px;
+}
+.btn:hover, .btn:focus, .btn:active, .btn:active:focus {
+  color: var(--text);
+  background: var(--solid);
+  border-color: var(--accent-border);
+}
+.btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary:active:focus {
+  color: var(--solid);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.btn-primary:hover { filter: brightness(1.12); }
+
+/* Tables */
+.data-table { width: 100%; margin: 10px 0 8px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 6px 4px; text-align: center; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table th { font-size: 11px; letter-spacing: .03em; text-transform: uppercase; border-bottom: 1px solid var(--text); }
+.data-table tbody tr + tr td { border-top: 1px solid var(--line-soft); }
+.data-table tfoot td { font-weight: 600; border-top: 1px solid var(--text); }
+.data-table .highlight { color: var(--accent); font-weight: 700; background: var(--area); }
+
+.explanation { padding: 10px 0 0; font-size: 15px; line-height: 1.9; }
+.data-table tfoot td { white-space: nowrap; }
+.data-table tfoot .highlight { background: none; }
+
+/* Pop-up warnings */
+.shiny-notification {
+  color: var(--text);
+  font-size: 15px;
+  background: var(--solid);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  opacity: 1;
+}

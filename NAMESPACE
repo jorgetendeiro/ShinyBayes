@@ -1,0 +1,15 @@
+export(bayesian_inference)
+export(beta_prior)
+export(launch)
+export(metropolis_general)
+export(metropolis_islands)
+export(two_coins)
+export(web_app)
+export(web_launcher)
+export(web_setup)
+
+# The packages below are used by the apps in inst/apps
+importFrom(coda,effectiveSize)
+importFrom(dplyr,mutate)
+importFrom(ggplot2,ggplot)
+importFrom(plotly,plot_ly)

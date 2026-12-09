@@ -1,0 +1,75 @@
+/* Shared by the launcher and the apps */
+
+/* Colours of the light theme (default) and the dark theme */
+:root {
+  --line-soft: rgba(43, 36, 56, .12);
+  --track: rgba(43, 36, 56, .09);
+  color-scheme: light;
+  --text: #2b2438;
+  --page: linear-gradient(145deg, #fffaf3 0%, #f3f0fc 50%, #fdf0ee 100%);
+  --blob-1: #ffbf75;
+  --blob-2: #b3a8ff;
+  --blob-3: #8fe3cf;
+  --card: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .45));
+  --card-border: rgba(255, 255, 255, .9);
+  --shadow: 0 10px 34px rgba(76, 58, 110, .13), inset 0 1px 0 rgba(255, 255, 255, .9);
+  --shadow-hover: 0 18px 44px rgba(76, 58, 110, .22), 0 0 0 1px rgba(207, 113, 18, .3);
+  --art: rgba(255, 255, 255, .7);
+  --accent: #a85a0a;
+  --accent-border: rgba(207, 113, 18, .65);
+  --title: linear-gradient(90deg, #d9730d, #e0503f);
+  --line-1: #e07b12;
+  --line-2: #5873dc;
+  --line-3: #0f9b82;
+  --area: rgba(224, 123, 18, .2);
+  --solid: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --line-soft: rgba(255, 255, 255, .13);
+  --track: rgba(255, 255, 255, .12);
+  color-scheme: dark;
+  --text: #f6f1ea;
+  --page: linear-gradient(145deg, #14121f 0%, #1d1830 50%, #2a1a1c 100%);
+  --blob-1: #cf7112;
+  --blob-2: #5b4bd6;
+  --blob-3: #0f8f7a;
+  --card: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04));
+  --card-border: rgba(255, 255, 255, .16);
+  --shadow: 0 10px 34px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .12);
+  --shadow-hover: 0 18px 44px rgba(0, 0, 0, .38), 0 0 0 1px rgba(255, 176, 87, .3);
+  --art: rgba(0, 0, 0, .22);
+  --accent: #ffb057;
+  --accent-border: rgba(255, 176, 87, .75);
+  --title: linear-gradient(90deg, #ffb057, #ff7a6b);
+  --line-1: #ffb057;
+  --line-2: #8fa8ff;
+  --line-3: #5fe0c4;
+  --area: rgba(255, 176, 87, .22);
+  --solid: #2a2138;
+}
+
+/* Light / dark switch */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent-border); outline: none; }
+.theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .sun, :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }

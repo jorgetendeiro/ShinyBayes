@@ -1,0 +1,29 @@
+Name: Open launcher
+Description: All ShinyBayes apps on one page
+Binding: launch
+Interactive: false
+
+Name: Bayesian inference
+Description: Prior, likelihood, and posterior
+Binding: bayesian_inference
+Interactive: false
+
+Name: Beta prior
+Description: Build a beta prior
+Binding: beta_prior
+Interactive: false
+
+Name: Metropolis: island hopping
+Description: The Metropolis algorithm step by step
+Binding: metropolis_islands
+Interactive: false
+
+Name: Metropolis: sampling a posterior
+Description: Metropolis sampling for a proportion
+Binding: metropolis_general
+Interactive: false
+
+Name: Two coins: Metropolis and Gibbs
+Description: Two samplers, two parameters
+Binding: two_coins
+Interactive: false
